@@ -1,7 +1,7 @@
 require("dotenv").config();
 const express = require('express');
 const multer = require('multer');
-const { pool } = require('./db'); 
+const { pool } = require('./db'); //db.js controla el acceso a la base, por si se cambia el DBMS
 const fs = require("fs");
 const path = './uploads';
 
