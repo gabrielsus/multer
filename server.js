@@ -1,6 +1,7 @@
 require("dotenv").config();
 const express = require('express');
 const multer = require('multer');
+const cors = require('cors');
 const { pool } = require('./db'); //db.js controla el acceso a la base, por si se cambia el DBMS
 const fs = require("fs");
 const path = './uploads';
@@ -11,6 +12,7 @@ if (!fs.existsSync(path)){
 
 const app = express();
 const port = 3000;
+app.use(cors());
 const configAlmacenamiento = multer.diskStorage({
   destination: (req, file, cb) => {
     cb(null, 'uploads/');
